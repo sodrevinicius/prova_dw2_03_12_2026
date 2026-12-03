@@ -9,6 +9,7 @@ from dao.usuario_dao import UsuarioDAO
 
 auth_bp = Blueprint("auth", __name__)
 
+#Acabei esquecendo de separar os commit´s - O item 6 está feito aqui também, mas não foi separado em outro commit.
 
 @auth_bp.route("/login", methods=["GET", "POST"])
 def login():
