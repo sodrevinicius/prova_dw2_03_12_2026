@@ -10,10 +10,8 @@ palestrante_bp = Blueprint("palestrante", __name__)
 
 
 # ===== ITEM 5 ========================================================
-# Protege todas as paginas deste Blueprint em um unico ponto.
-# =====================================================================
 @palestrante_bp.before_request
-def proteger_acesso():
+def exigir_login():
     if not session.get("usuario_id"):
         flash("Faca login para acessar esta pagina.")
         return redirect(url_for("auth.login"))
