@@ -10,9 +10,13 @@ palestrante_bp = Blueprint("palestrante", __name__)
 
 
 # ===== ITEM 5 ========================================================
-# Hoje qualquer pessoa abre as paginas deste Blueprint sem entrar no
-# sistema. Escreva aqui a protecao, em um ponto so.
+# Protege todas as paginas deste Blueprint em um unico ponto.
 # =====================================================================
+@palestrante_bp.before_request
+def proteger_acesso():
+    if not session.get("usuario_id"):
+        flash("Faca login para acessar esta pagina.")
+        return redirect(url_for("auth.login"))
 
 
 # Listagem (GET) e cadastro (POST) na mesma rota
@@ -22,18 +26,15 @@ def index():
         palestrante = Palestrante(
             nome=request.form["nome"],
             tema=request.form["tema"],
-            minutos=request.form["minutos"]
+            minutos=int(request.form["minutos"]) if request.form["minutos"] else None
         )
         PalestranteDAO.salvar(palestrante)
         flash("Palestrante cadastrado.")
         return redirect(url_for("palestrante.index"))
 
-    # ===== ITEM 3 ====================================================
-    # Conte aqui, na SESSAO, quantas vezes esta pessoa abriu a listagem.
-    # A chave deve se chamar "visitas". O template ja exibe o valor.
-    # =================================================================
-
-    return render_template("index.html", palestrantes=PalestranteDAO.listar())
+    session["visitas"] = session.get("visitas", 0) + 1
+    palestrantes = PalestranteDAO.listar()
+    return render_template("index.html", palestrantes=palestrantes)
 
 
 # Edicao - GET mostra o formulario preenchido
@@ -41,10 +42,19 @@ def index():
 def editar(id):
     palestrante = PalestranteDAO.buscar_por_id(id)
 
-    # ===== ITEM 4 ====================================================
-    # O formulario de edicao e enviado para esta rota por POST, mas nada
-    # e gravado. Trate aqui o envio: grave a alteracao e volte a listagem.
-    # =================================================================
+    if not palestrante:
+        flash("Palestrante nao encontrado.")
+        return redirect(url_for("palestrante.index"))
+
+    if request.method == "POST":
+        PalestranteDAO.atualizar(
+            palestrante,
+            request.form["nome"],
+            request.form["tema"],
+            int(request.form["minutos"]) if request.form["minutos"] else None
+        )
+        flash("Palestrante atualizado.")
+        return redirect(url_for("palestrante.index"))
 
     return render_template("editar.html", palestrante=palestrante)
 
@@ -53,6 +63,10 @@ def editar(id):
 @palestrante_bp.route("/excluir/<int:id>", methods=["POST"])
 def excluir(id):
     palestrante = PalestranteDAO.buscar_por_id(id)
+    if not palestrante:
+        flash("Palestrante nao encontrado.")
+        return redirect(url_for("palestrante.index"))
+
     PalestranteDAO.excluir(palestrante)
     flash("Palestrante excluido.")
     return redirect(url_for("palestrante.index"))
