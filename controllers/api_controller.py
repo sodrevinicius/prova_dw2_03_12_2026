@@ -29,15 +29,19 @@ def listar():
 
     return jsonify(lista)
 
+@api_bp.route("/palestrantes/<int:id>", methods=["GET"])
+def obter(id):
+    palestrante = PalestranteDAO.buscar_por_id(id)
+    if not palestrante:
+        return jsonify({"erro": "Palestrante nao encontrado."}), 404
 
-# ===== ITEM 7 ========================================================
-# Escreva aqui a rota GET /api/palestrantes/<id>, que devolve UM registro.
-# Se o id nao existir, a resposta e 404 com {"erro": "Palestrante nao encontrado."}.
-# =====================================================================
+    return jsonify(palestrante.para_dicionario())
 
+@api_bp.route("/palestrantes/<int:id>", methods=["DELETE"])
+def remover(id):
+    palestrante = PalestranteDAO.buscar_por_id(id)
+    if not palestrante:
+        return jsonify({"erro": "Palestrante nao encontrado."}), 404
 
-# ===== ITEM 9 ========================================================
-# Escreva aqui a rota DELETE /api/palestrantes/<id>, que remove UM registro.
-# Sucesso: 204, sem corpo. Se o id nao existir: 404 com
-# {"erro": "Palestrante nao encontrado."}.
-# =====================================================================
+    PalestranteDAO.excluir(palestrante)
+    return "", 204

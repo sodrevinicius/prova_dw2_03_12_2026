@@ -20,13 +20,11 @@
     <p class="aviso-js" id="aviso-js"></p>
   </div>
 
-<!-- ITEM 2: inserir logo acima de <ul id="lista"> -->
   {% if palestrantes %}
-    <p>{{ palestrantes|length }} Palestrante(s).</p>
+    <p>{{ palestrantes|length }} registro(s).</p>
   {% else %}
     <p>Nenhum palestrante cadastrado.</p>
   {% endif %}
-    <ul id="lista">
 
   <ul id="lista">
     {% for item in palestrantes %}
