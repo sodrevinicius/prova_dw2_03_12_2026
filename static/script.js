@@ -28,7 +28,7 @@ function desenharLista(dados) {
     lista.appendChild(item);
   }
 
-  mostrarAviso(dados.length + " registro(s) lido(s) sem recarregar a página.");
+  mostrarAviso(dados.length + " registro(s) lido(s) sem atualizar a página.");
 }
 
 
