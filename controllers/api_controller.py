@@ -33,7 +33,7 @@ def listar():
 def obter(id):
     palestrante = PalestranteDAO.buscar_por_id(id)
     if not palestrante:
-        return jsonify({"erro": "Palestrante nao encontrado."}), 404
+        return jsonify({"erro": "Palestrante não encontrado."}), 404
 
     return jsonify(palestrante.para_dicionario())
 
@@ -41,7 +41,7 @@ def obter(id):
 def remover(id):
     palestrante = PalestranteDAO.buscar_por_id(id)
     if not palestrante:
-        return jsonify({"erro": "Palestrante nao encontrado."}), 404
+        return jsonify({"erro": "Palestrante não encontrado."}), 404
 
     PalestranteDAO.excluir(palestrante)
     return "", 204
