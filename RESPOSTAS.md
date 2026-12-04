@@ -14,6 +14,7 @@ A página inicial redireciona para o login com usuário e senha, por isso respon
 
 ## R2 (Item 11)
 
-Status observado:
+Status observado: 405
 
 Explicação:
+O status 405 quer dizer que o método POST não é permitido nesse endereço. A rota `/api/palestrantes` aceita GET somente para listar os palestrantes, mas não aceita o POST.
