@@ -5,11 +5,12 @@ RA:
 
 ## R1 (Item 10)
 
-Status da página  /  :
+Status da página  /  : 302
 
-Status da API  /api/palestrantes  :
+Status da API  /api/palestrantes  : 401
 
 Explicação:
+A página inicial redireciona para o login com usuário e senha, por isso responde com 302. A API não redireciona, ela recusa a requisição sem autenticação com status 401.
 
 ## R2 (Item 11)
 
